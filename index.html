@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Basket Jump: Full Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-right">
+        <button class="small-btn" onclick="toggleLangMenu()" id="btn-language-label">LANGUAGE</button>
+        <div id="lang-dropdown" style="display:none; position:absolute; right:0; top:40px; background:var(--card); border-radius:8px; border:1px solid #334155; flex-direction:column; overflow:hidden; z-index:200;">
+            <button class="small-btn" onclick="setLang('en')" style="border:none; width:120px; border-radius:0;">English</button>
+            <button class="small-btn" onclick="setLang('ru')" style="border:none; width:120px; border-radius:0;">Русский</button>
+            <button class="small-btn" onclick="setLang('ua')" style="border:none; width:120px; border-radius:0;">Українська</button>
+        </div>
+    </div>
+
+    <div id="lobby" class="overlay">
+        <div class="menu-content">
+            <h1 style="color: var(--gold); font-size: 48px; margin: 0;">BASKET JUMP</h1>
+            <div id="best-score-display" style="color:var(--gold); font-weight:bold; margin-top:5px; text-transform:uppercase;"></div>
+            <div style="background: var(--card); padding: 30px; border-radius: 25px; width: 85%; text-align: center; margin: 25px 0; border: 1px solid #334155;">
+                <div style="font-size: 22px; font-weight: bold;"><span id="txt-exp">EXP</span>: <span id="total-exp">0</span></div>
+                <div id="next-reward" style="font-size: 14px; color: var(--gold); margin-top: 12px;"></div>
+            </div>
+            <button class="btn" id="btn-play" onclick="startGame()"></button>
+            <button class="btn" style="background: #6366f1; box-shadow: 0 4px 0 #4338ca;" id="btn-pass" onclick="togglePass(true)"></button>
+            <button class="btn" style="background: #64748b; box-shadow: 0 4px 0 #475569;" id="btn-guide" onclick="toggleGuide(true)"></button>
+        </div>
+    </div>
+
+    <div id="pass-screen" class="overlay" style="display: none;">
+        <div class="menu-content">
+            <h2 id="txt-pass-title" style="color: var(--gold); font-size: 36px;"></h2>
+            <div id="pass-list" class="pass-list"></div>
+            <button class="btn" style="background:#ef4444; box-shadow:0 4px 0 #b91c1c; margin-top: 30px;" id="btn-pass-back" onclick="togglePass(false)"></button>
+        </div>
+    </div>
+
+    <div id="guide-screen" class="overlay" style="display: none;">
+        <div class="menu-content">
+            <h2 id="txt-guide-title" style="color: var(--gold); font-size: 36px;"></h2>
+            <div class="guide-box">
+                <div class="guide-step"><h3 id="g-h1"></h3><p id="g-p1"></p></div>
+                <div class="guide-step"><h3 id="g-h2"></h3><p id="g-p2"></p></div>
+                <div class="guide-step"><h3 id="g-h3"></h3><p id="g-p3"></p></div>
+            </div>
+            <button class="btn" id="btn-guide-back" onclick="toggleGuide(false)"></button>
+        </div>
+    </div>
+
+    <div id="ui">
+        <div class="score-val"><span id="txt-score-ui"></span>: <span id="score">0</span></div>
+        <div id="speed-counter">x1.00</div>
+        <div id="player-title" style="font-size: 16px; color: var(--gold); font-weight:bold; text-transform: uppercase; margin-top: 5px;"></div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script src="game.js"></script>
+</body>
+</html>
